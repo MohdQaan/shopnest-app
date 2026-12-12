@@ -25,6 +25,10 @@ RUN groupadd --gid 10001 appgroup && \
 COPY --from=builder /opt/venv /opt/venv
 COPY --chown=10001:10001 app ./app
 
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 USER 10001:10001
 
 EXPOSE 8000
